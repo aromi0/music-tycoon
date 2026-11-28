@@ -201,7 +201,7 @@ svg{display:block}
 }
 .desk__leg.l{left:14%}
 .desk__leg.r{right:14%}
-.desk__laptop{position:absolute;left:20%;top:30%;width:25%}
+.desk__laptop{position:absolute;left:20%;top:40.5%;width:25%}
 .lap__screen{
   aspect-ratio:16/10;border-radius:3px 3px 0 0;border:2px solid #c9a483;
   background:linear-gradient(160deg,#a9d4ff,#c5a7ff 55%,#ffb0cf);
@@ -550,8 +550,8 @@ svg{display:block}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 8px rgba(146,104,64,.1)}
 .memo-swatch.is-on{border-color:#fff;box-shadow:0 0 0 2px rgba(124,92,60,.22),inset 0 1px 0 rgba(255,255,255,.5)}
 .memo-body{height:auto;min-height:92px;padding:12px 15px;line-height:1.6;resize:none;display:block}
-.seg--3{grid-template-columns:repeat(3,1fr)}
-.seg--3 button{font-size:11.5px;padding:0 4px}
+.seg.seg--3{grid-template-columns:repeat(3,1fr)}
+.seg--3 button{font-size:11.5px;padding:0 3px;letter-spacing:-.02em}
 .memo-full{background:linear-gradient(158deg,var(--pc),var(--pc2));color:var(--ink);
   border-radius:7px 18px 9px 15px;padding:16px 15px;margin:2px 0 16px;min-height:84px;
   box-shadow:0 10px 22px rgba(146,104,64,.14), inset 0 1px 0 rgba(255,255,255,.5);
@@ -2052,7 +2052,7 @@ function openMemoForm(memo){
     + '<textarea id="memoBody" class="input memo-body" maxlength="300" rows="3" placeholder="예: II-V-I 보이싱을 12키로 돌려보기">' + esc(editing ? memo.body : "") + '</textarea></label>'
     + '<div class="field"><span class="field__label">분류</span>'
     + '<div class="seg seg--3" id="memoStatus">'
-    + MEMO_STATUS_KEYS.map(k => '<button type="button" data-ms="' + k + '"' + (k === status ? ' class="is-on"' : '') + '>' + MEMO_STATUS[k].label + '</button>').join("")
+    + MEMO_STATUS_KEYS.map(k => '<button type="button" data-ms="' + k + '"' + (k === status ? ' class="is-on"' : '') + '>' + MEMO_STATUS[k].short + '</button>').join("")
     + '</div></div>'
     + '<div class="field"><span class="field__label">포스트잇 색</span>'
     + '<div class="memo-pick" id="memoColor">'
