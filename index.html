@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100d18">
-<meta name="music-tycoon-version" content="1.1.0-custom-todos">
+<meta name="music-tycoon-version" content="1.2.0-study-notes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>음악 작업실 타이쿤 🎶</title>
@@ -461,19 +461,74 @@ svg{display:block}
 .help-list .note,.help-list .help-dot{width:14px;height:14px;flex:none;margin-top:2px;color:#ffd66b}
 .help-list b{display:block;color:var(--text);font-size:13px;font-weight:800;margin-bottom:2px}
 
+/* ============ study (post-it board) ============ */
+.study-board{display:flex;flex-direction:column;gap:20px;margin:14px 0 4px}
+.sticky-group{display:flex;flex-direction:column;gap:10px}
+.sticky-group__head{display:flex;align-items:center;gap:7px}
+.sticky-group__head .dot{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.sticky-group__head h3{font-size:13px;font-weight:800;letter-spacing:-.02em}
+.sticky-group__head .count{margin-left:auto}
+.sticky-group__empty{font-size:11.5px;line-height:1.6;color:var(--muted2);padding:2px 2px 0}
+.sticky-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 2px 2px}
+.sticky{
+  position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;
+  min-height:120px;padding:15px 12px 11px;border:0;cursor:pointer;font:inherit;
+  color:var(--ink);background:linear-gradient(158deg,var(--pc),var(--pc2));
+  border-radius:5px 15px 7px 13px;
+  box-shadow:0 9px 18px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.55);
+  transform:rotate(var(--rot,0deg));
+  transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s;
+}
+.sticky:hover,.sticky:focus-visible{transform:rotate(0deg) translateY(-3px);box-shadow:0 14px 26px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.55)}
+.sticky:active{transform:rotate(0deg) scale(.985)}
+.sticky__tape{position:absolute;left:50%;top:-6px;width:44px;height:13px;transform:translateX(-50%) rotate(-2.5deg);
+  background:rgba(255,255,255,.5);border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.sticky__title{font-size:13.5px;font-weight:800;line-height:1.32;letter-spacing:-.02em;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sticky__body{font-size:11.5px;line-height:1.5;opacity:.82;word-break:keep-all;white-space:pre-wrap;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sticky__foot{margin-top:auto;display:flex;align-items:center;gap:5px;padding-top:7px}
+.sticky__status{font-size:10px;font-weight:800;padding:2.5px 7px;border-radius:999px;background:rgba(255,255,255,.55);letter-spacing:-.01em}
+.sticky__reward{margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:800;opacity:.8}
+.sticky__reward .note{width:11px;height:11px}
+.sticky__reward i{font-style:normal}
+.sticky.is-done{opacity:.7;filter:saturate(.75)}
+.sticky.is-done .sticky__title{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(40,26,16,.42)}
+.sticky-add{margin-top:2px;min-height:56px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);
+  background:rgba(255,255,255,.03);color:var(--muted);font-size:13px;font-weight:800;cursor:pointer}
+.sticky-add:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.sticky-add:active{transform:scale(.99)}
+
+/* post-it colors + memo modals */
+.memo-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.memo-swatch{height:46px;border-radius:11px;border:2px solid transparent;cursor:pointer;
+  background:linear-gradient(158deg,var(--pc),var(--pc2));color:var(--ink);
+  font-size:11px;font-weight:800;display:grid;place-items:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 8px rgba(0,0,0,.2)}
+.memo-swatch.is-on{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+.memo-body{height:auto;min-height:92px;padding:12px 15px;line-height:1.6;resize:none;display:block}
+.seg--3{grid-template-columns:repeat(3,1fr)}
+.seg--3 button{font-size:11.5px;padding:0 4px}
+.memo-full{background:linear-gradient(158deg,var(--pc),var(--pc2));color:var(--ink);
+  border-radius:7px 18px 9px 15px;padding:16px 15px;margin:2px 0 16px;min-height:84px;
+  box-shadow:0 10px 22px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.5);
+  font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:keep-all}
+.memo-full .memo-full__none{opacity:.55;font-style:normal}
+.memo-hint{font-size:11.5px;line-height:1.6;color:var(--muted2);margin:10px 0 0;text-align:center}
+
 /* ============ tabbar ============ */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
 .tabbar__inner{
-  pointer-events:auto;width:100%;max-width:480px;display:flex;gap:3px;
-  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  pointer-events:auto;width:100%;max-width:480px;display:flex;gap:2px;
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom));
   background:rgba(17,13,25,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border-top:1px solid rgba(255,255,255,.08);
 }
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   border:0;background:none;color:var(--muted2);font-size:10px;font-weight:800;letter-spacing:.01em;
-  min-height:54px;border-radius:16px;cursor:pointer;transition:.2s}
-.tab__ico{width:22px;height:22px;display:grid;place-items:center}
-.tab__ico svg{width:21px;height:21px}
+  min-height:54px;border-radius:14px;cursor:pointer;transition:.2s;white-space:nowrap}
+.tab__ico{width:21px;height:21px;display:grid;place-items:center}
+.tab__ico svg{width:20px;height:20px}
 .tab.is-on{color:var(--text);background:rgba(255,255,255,.07)}
 .tab.is-on .tab__ico{color:#ffb3cf;filter:drop-shadow(0 0 9px rgba(255,143,184,.55))}
 .tab:active{transform:scale(.96)}
@@ -690,6 +745,17 @@ svg{display:block}
       <div class="song-list" id="songList"></div>
     </section>
 
+    <!-- ===== study ===== -->
+    <section class="view" id="view-study" data-view="study" aria-label="음악공부">
+      <div class="viewhead">
+        <h2>음악공부</h2>
+        <span class="count" id="studyCount">0</span>
+        <button class="btn primary sm" id="addMemo">+ 포스트잇</button>
+      </div>
+      <p class="viewsub">지금 파고 있는 것과 다음에 볼 공부를 포스트잇으로 붙여두세요. 완료하면 색깔 음표 +1!</p>
+      <div class="study-board" id="studyBoard"></div>
+    </section>
+
     <!-- ===== shelf ===== -->
     <section class="view" id="view-shelf" data-view="shelf" aria-label="전시 선반">
       <div class="viewhead">
@@ -748,6 +814,19 @@ const STEPS = {
   cover:    ["카피·연습","녹음","믹싱","영상·업로드"]
 };
 const LV_STEP = 15;
+const MEMO_COLORS = {
+  yellow: { name:"노랑", bg:"#ffeaa6", bg2:"#ffd96b", ink:"#4a3410" },
+  pink:   { name:"분홍", bg:"#ffcfdf", bg2:"#ffb0cb", ink:"#4d2233" },
+  sky:    { name:"하늘", bg:"#c6ebff", bg2:"#a3dcff", ink:"#123a4d" },
+  green:  { name:"연두", bg:"#d6f6c2", bg2:"#b8eca0", ink:"#22421d" }
+};
+const MEMO_COLOR_KEYS = ["yellow","pink","sky","green"];
+const MEMO_STATUS = {
+  todo:  { label:"해야 할 공부", short:"해야 할" },
+  doing: { label:"공부 중", short:"공부 중" },
+  done:  { label:"완료", short:"완료" }
+};
+const MEMO_STATUS_KEYS = ["todo","doing","done"];
 
 const ITEMS = [
   { key:"neon",      name:"네온 조명",     desc:"벽에 분홍빛 MUSIC을 켜요",      cost:{pink:1,yellow:2} },
@@ -897,6 +976,7 @@ function defaultState(){
     projects:[],
     unlocked:[],
     placed:[],
+    studyNotes:[],
     tipDismissed:false,
     muted:false
   };
@@ -947,6 +1027,23 @@ function normProject(p){
     demo: !!p.demo
   };
 }
+function normMemo(m){
+  if (!m || typeof m !== "object") return null;
+  const title = String(m.title == null ? "" : m.title).replace(/\s+/g, " ").trim().slice(0, 40);
+  if (!title) return null;
+  const status = MEMO_STATUS_KEYS.indexOf(m.status) >= 0 ? m.status : (m.done ? "done" : "todo");
+  return {
+    id: (typeof m.id === "string" && m.id) ? m.id : uid(),
+    title: title,
+    body: String(m.body == null ? "" : m.body).replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 300),
+    color: MEMO_COLOR_KEYS.indexOf(m.color) >= 0 ? m.color : "yellow",
+    status: status,
+    noteColor: NOTE_KEYS.indexOf(m.noteColor) >= 0 ? m.noteColor : "yellow",
+    paid: !!m.paid || status === "done",
+    doneAt: status === "done" ? (m.doneAt || new Date().toISOString()) : null,
+    createdAt: m.createdAt || new Date().toISOString()
+  };
+}
 function normalize(s){
   const d = defaultState();
   if (!s || typeof s !== "object") return d;
@@ -960,6 +1057,7 @@ function normalize(s){
   out.unlocked = Array.isArray(s.unlocked) ? s.unlocked.filter(k => ITEMS.some(it => it.key === k)) : [];
   out.placed = Array.isArray(s.placed) ? s.placed.filter(k => out.unlocked.indexOf(k) >= 0) : out.unlocked.slice();
   out.projects = Array.isArray(s.projects) ? s.projects.map(normProject).filter(Boolean) : [];
+  out.studyNotes = Array.isArray(s.studyNotes) ? s.studyNotes.slice(0, 80).map(normMemo).filter(Boolean) : [];
   out.tipDismissed = !!s.tipDismissed;
   out.muted = !!s.muted;
   return out;
@@ -1059,6 +1157,7 @@ const addDrafts = Object.create(null);
 const TABS = [
   { key:"studio", label:"작업실", icon:'<path d="M4 11.4 12 4.2l8 7.2V20a1 1 0 0 1-1 1h-4.4v-5.6H9.4V21H5a1 1 0 0 1-1-1z"/>' },
   { key:"songs",  label:"곡",    icon:'<path d="M9 4.6 19 2.4v11.2a3.4 3.4 0 1 1-2-3.1V6.2l-6 1.4v9.4a3.4 3.4 0 1 1-2-3.1z"/>' },
+  { key:"study",  label:"공부",  icon:'<path d="M3.4 5.6c2.8-1.3 5.7-1.2 8 .5v12.6c-2.3-1.5-5.2-1.5-8-.4z"/><path d="M20.6 5.6c-2.8-1.3-5.7-1.2-8 .5v12.6c2.3-1.5 5.2-1.5 8-.4z" opacity=".62"/>' },
   { key:"shelf",  label:"전시",  icon:'<circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4" fill="none" stroke="currentColor" stroke-width="1.9" opacity=".45"/>' },
   { key:"shop",   label:"꾸미기", icon:'<path d="M12 3.2l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2z"/><path d="M18.4 15.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" opacity=".6"/>' }
 ];
@@ -1173,6 +1272,49 @@ function renderSongs(){
   flash = null;
 }
 
+function memoCard(m){
+  const c = MEMO_COLORS[m.color] || MEMO_COLORS.yellow;
+  const st = MEMO_STATUS[m.status] || MEMO_STATUS.todo;
+  const rot = ((hueOf(m.id) % 7) - 3) * 0.6;
+  return '<button class="sticky ' + (m.status === "done" ? "is-done" : "") + '" data-memo="' + esc(m.id) + '" '
+    + 'style="--pc:' + c.bg + ';--pc2:' + c.bg2 + ';--ink:' + c.ink + ';--rot:' + rot.toFixed(2) + 'deg" '
+    + 'aria-label="' + esc(m.title) + ' · ' + st.label + '">'
+    + '<span class="sticky__tape" aria-hidden="true"></span>'
+    + '<span class="sticky__title">' + esc(m.title) + '</span>'
+    + (m.body ? '<span class="sticky__body">' + esc(m.body) + '</span>' : "")
+    + '<span class="sticky__foot"><span class="sticky__status">' + st.short + '</span>'
+    + '<span class="sticky__reward">' + (m.status === "done" ? '<i>✓ 완료</i>' : noteSVG() + '<i>+1</i>') + '</span></span>'
+    + '</button>';
+}
+function renderStudy(){
+  const memos = state.studyNotes;
+  const doing = memos.filter(m => m.status === "doing");
+  const todo = memos.filter(m => m.status === "todo");
+  const done = memos.filter(m => m.status === "done");
+  $("#studyCount").textContent = memos.length;
+  if (!memos.length){
+    $("#studyBoard").innerHTML = '<div class="empty"><div class="empty__ico">📚</div>'
+      + '<b>아직 붙인 포스트잇이 없어요</b>'
+      + '<p>요즘 파고 있는 것, 다음에 볼 공부를<br>포스트잇으로 붙여두세요.</p>'
+      + '<button class="btn primary sm" data-memo-new>+ 포스트잇 붙이기</button></div>';
+    return;
+  }
+  const group = function(title, color, list, emptyText){
+    return '<section class="sticky-group"><div class="sticky-group__head">'
+      + '<span class="dot" style="--c:' + color + '"></span><h3>' + title + '</h3>'
+      + '<span class="count">' + list.length + '</span></div>'
+      + (list.length
+          ? '<div class="sticky-grid">' + list.map(memoCard).join("") + '</div>'
+          : '<p class="sticky-group__empty">' + emptyText + '</p>')
+      + '</section>';
+  };
+  $("#studyBoard").innerHTML =
+    group("공부 중", "#ff8fb8", doing, "지금 파고 있는 포스트잇을 이리로 옮겨 보세요.")
+    + group("해야 할 공부", "#ffd66b", todo, "다음에 볼 공부를 붙여두세요.")
+    + (done.length ? group("완료한 공부", "#7fd6ff", done, "") : "")
+    + '<button class="sticky-add" data-memo-new>+ 포스트잇 붙이기</button>';
+}
+
 function albumCard(p){
   const url = p.youtubeUrl || (p.videoId ? ("https://www.youtube.com/watch?v=" + p.videoId) : "");
   const hue = hueOf(p.title);
@@ -1276,6 +1418,7 @@ function renderAll(animateKeys){
   renderPurse();
   renderStudio();
   renderSongs();
+  renderStudy();
   renderShelf();
   renderShop();
   renderTabs();
@@ -1768,6 +1911,196 @@ function openAlbumMenu(pid){
   );
 }
 
+/* ================= study: post-it notes ================= */
+function applyMemoStatus(m, status){
+  if (!m || m.status === status) return null;
+  m.status = status;
+  let gained = null;
+  if (status === "done"){
+    m.doneAt = new Date().toISOString();
+    if (!m.paid){
+      m.paid = true;
+      gained = m.noteColor;
+      state.notes[gained] += 1;
+      state.earned += 1;
+    }
+  } else {
+    m.doneAt = null;
+  }
+  return gained;
+}
+
+function createMemo(title, body, color, status){
+  const m = {
+    id: uid(),
+    title: String(title == null ? "" : title).replace(/\s+/g, " ").trim().slice(0, 40),
+    body: String(body == null ? "" : body).replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 300),
+    color: MEMO_COLOR_KEYS.indexOf(color) >= 0 ? color : "yellow",
+    status: MEMO_STATUS_KEYS.indexOf(status) >= 0 ? status : "todo",
+    noteColor: NOTE_KEYS[state.studyNotes.length % NOTE_KEYS.length],
+    paid: false,
+    doneAt: null,
+    createdAt: new Date().toISOString()
+  };
+  let gained = null;
+  if (status === "done"){
+    m.paid = true;
+    m.doneAt = m.createdAt;
+    gained = m.noteColor;
+    state.notes[gained] += 1;
+    state.earned += 1;
+  }
+  state.studyNotes.unshift(m);
+  save();
+  renderPurse(); renderStudio(); renderStudy(); renderShop();
+  if (gained){
+    sfxNote(gained);
+    toast(NOTE[gained].name + " +1", { color: NOTE[gained].color });
+    flyNote(gained, { left: window.innerWidth/2, top: window.innerHeight*0.42, width:0, height:0 });
+  } else {
+    toast("포스트잇을 붙였어요");
+  }
+  return m;
+}
+
+function openMemoForm(memo){
+  const editing = !!memo;
+  let color = editing ? memo.color : "yellow";
+  let status = editing ? memo.status : "todo";
+  modal.show(
+    '<h2 class="modal__title" id="modalTitle">' + (editing ? "포스트잇 고치기" : "포스트잇 붙이기") + '</h2>'
+    + '<p class="modal__text">지금 파고 있는 것, 다음에 볼 공부를 적어두세요. <b>완료</b>하면 색깔 음표 +1!</p>'
+    + '<label class="field"><span class="field__label">제목</span>'
+    + '<input id="memoTitle" class="input" maxlength="40" placeholder="예: 재즈 보이싱 연습" value="' + esc(editing ? memo.title : "") + '" autocomplete="off" enterkeyhint="done"></label>'
+    + '<label class="field"><span class="field__label">내용 <span style="font-weight:700;color:var(--muted2)">(선택)</span></span>'
+    + '<textarea id="memoBody" class="input memo-body" maxlength="300" rows="3" placeholder="예: II-V-I 보이싱을 12키로 돌려보기">' + esc(editing ? memo.body : "") + '</textarea></label>'
+    + '<div class="field"><span class="field__label">분류</span>'
+    + '<div class="seg seg--3" id="memoStatus">'
+    + MEMO_STATUS_KEYS.map(k => '<button type="button" data-ms="' + k + '"' + (k === status ? ' class="is-on"' : '') + '>' + MEMO_STATUS[k].label + '</button>').join("")
+    + '</div></div>'
+    + '<div class="field"><span class="field__label">포스트잇 색</span>'
+    + '<div class="memo-pick" id="memoColor">'
+    + MEMO_COLOR_KEYS.map(k => '<button type="button" class="memo-swatch' + (k === color ? ' is-on' : '') + '" data-mc="' + k + '" '
+      + 'style="--pc:' + MEMO_COLORS[k].bg + ';--pc2:' + MEMO_COLORS[k].bg2 + ';--ink:' + MEMO_COLORS[k].ink + '" '
+      + 'aria-label="' + MEMO_COLORS[k].name + ' 포스트잇">' + MEMO_COLORS[k].name + '</button>').join("")
+    + '</div></div>'
+    + '<p class="field__err" id="memoErr" hidden>제목을 적어주세요.</p>'
+    + '<div class="modal__actions"><button class="btn ghost" data-close>취소</button>'
+    + '<button class="btn primary" id="memoSave">' + (editing ? "저장" : "붙이기") + '</button></div>',
+    {
+      onMount:function(root, close){
+        const titleIn = root.querySelector("#memoTitle");
+        const bodyIn = root.querySelector("#memoBody");
+        const err = root.querySelector("#memoErr");
+        const statusBox = root.querySelector("#memoStatus");
+        const colorBox = root.querySelector("#memoColor");
+        statusBox.addEventListener("click", function(e){
+          const b = e.target.closest("[data-ms]");
+          if (!b) return;
+          status = b.dataset.ms;
+          Array.prototype.forEach.call(statusBox.children, el => el.classList.toggle("is-on", el === b));
+        });
+        colorBox.addEventListener("click", function(e){
+          const b = e.target.closest("[data-mc]");
+          if (!b) return;
+          color = b.dataset.mc;
+          Array.prototype.forEach.call(colorBox.children, el => el.classList.toggle("is-on", el === b));
+        });
+        const submit = function(){
+          const title = titleIn.value.replace(/\s+/g, " ").trim().slice(0, 40);
+          if (!title){
+            err.hidden = false;
+            titleIn.classList.add("is-bad");
+            titleIn.focus();
+            sfxErr();
+            return;
+          }
+          const body = bodyIn.value.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, 300);
+          close();
+          if (editing){
+            memo.title = title;
+            memo.body = body;
+            memo.color = color;
+            const gained = applyMemoStatus(memo, status);
+            save();
+            renderPurse(); renderStudio(); renderStudy(); renderShop();
+            if (gained){
+              sfxNote(gained);
+              toast(NOTE[gained].name + " +1", { color: NOTE[gained].color });
+              flyNote(gained, { left: window.innerWidth/2, top: window.innerHeight*0.42, width:0, height:0 });
+            } else {
+              toast("포스트잇을 고쳤어요");
+            }
+          } else {
+            createMemo(title, body, color, status);
+          }
+        };
+        root.querySelector("#memoSave").onclick = submit;
+        titleIn.addEventListener("keydown", function(e){ if (e.key === "Enter") submit(); });
+        titleIn.addEventListener("input", function(){ err.hidden = true; titleIn.classList.remove("is-bad"); });
+      }
+    }
+  );
+}
+
+function openMemo(id){
+  const m = state.studyNotes.filter(x => x.id === id)[0];
+  if (!m) return;
+  const c = MEMO_COLORS[m.color] || MEMO_COLORS.yellow;
+  const st = MEMO_STATUS[m.status] || MEMO_STATUS.todo;
+  modal.show(
+    '<h2 class="modal__title" id="modalTitle">' + esc(m.title) + '</h2>'
+    + '<p class="modal__text">' + st.label + ' · ' + dateLabel(m.createdAt) + '에 붙임</p>'
+    + '<div class="memo-full" style="--pc:' + c.bg + ';--pc2:' + c.bg2 + ';--ink:' + c.ink + '">'
+    + (m.body ? esc(m.body) : '<i class="memo-full__none">내용은 아직 비어 있어요.</i>') + '</div>'
+    + '<span class="field__label">상태 바꾸기</span>'
+    + '<div class="seg seg--3" id="memoMove">'
+    + MEMO_STATUS_KEYS.map(k => '<button type="button" data-ms="' + k + '"' + (k === m.status ? ' class="is-on"' : '') + '>' + MEMO_STATUS[k].short + '</button>').join("")
+    + '</div>'
+    + '<p class="memo-hint">' + (m.paid ? "이미 음표를 받은 포스트잇이에요." : "완료로 옮기면 색깔 음표 +1을 받아요.") + '</p>'
+    + '<div class="sheet-list">'
+    + '<button class="sheet-btn" data-act="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14 6l4 4"/></svg>내용 고치기</button>'
+    + '<button class="sheet-btn danger" data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 12h10l1-12"/></svg>포스트잇 떼기</button>'
+    + '</div>',
+    {
+      onMount:function(root, close){
+        const box = root.querySelector("#memoMove");
+        box.addEventListener("click", function(e){
+          const b = e.target.closest("[data-ms]");
+          if (!b) return;
+          const rect = b.getBoundingClientRect();
+          const gained = applyMemoStatus(m, b.dataset.ms);
+          save();
+          renderPurse(); renderStudio(); renderStudy(); renderShop();
+          close();
+          if (gained){
+            flyNote(gained, rect);
+            sfxNote(gained);
+            toast(NOTE[gained].name + " +1 · 잘 하고 있어요!", { color: NOTE[gained].color });
+          } else {
+            toast(MEMO_STATUS[m.status].label + "으로 옮겼어요");
+          }
+        });
+        root.querySelector('[data-act="edit"]').onclick = function(){ close(); openMemoForm(m); };
+        root.querySelector('[data-act="del"]').onclick = function(){
+          close();
+          askConfirm({
+            title:"포스트잇을 뗄까요?",
+            text:"<b>" + esc(m.title) + "</b> 포스트잇이 사라져요. 모은 음표는 그대로 남습니다.",
+            ok:"떼기", danger:true
+          }).then(function(yes){
+            if (!yes) return;
+            state.studyNotes = state.studyNotes.filter(x => x.id !== m.id);
+            save();
+            renderPurse(); renderStudio(); renderStudy(); renderShop();
+            toast("포스트잇을 뗐어요");
+          });
+        };
+      }
+    }
+  );
+}
+
 function buyItem(key){
   const it = ITEMS.filter(x => x.key === key)[0];
   if (!it || state.unlocked.indexOf(key) >= 0) return;
@@ -1818,8 +2151,8 @@ function openHelp(){
     + '<ul class="help-list">'
     + '<li>' + noteSVG() + '<div><b>음표는 이렇게 모아요</b>곡의 할 일을 하나 체크할 때마다 그 할 일 색의 음표 +1. 할 일은 곡 카드에서 직접 추가하거나 지울 수 있어요. 할 일을 모두 마치고 완곡을 등록하면 네 색 음표를 한 번에 받아요.</div></li>'
     + '<li>' + noteSVG() + '<div><b>음표는 이렇게 써요</b>꾸미기에서 작업실 아이템을 해금해요. 해금한 아이템은 방에 나타나고, 눌러서 치우거나 다시 놓을 수 있어요.</div></li>'
-    + '<li>' + noteSVG() + '<div><b>완성한 곡은 선반에</b>유튜브 링크를 넣으면 앨범 커버가 LP가 되어 전시 선반에 놓여요. 앨범을 누르면 유튜브로 열려요.</div></li>'
-    + '<li>' + noteSVG() + '<div><b>저장은 이 기기에만</b>곡·음표·아이템은 이 브라우저에 저장돼요. 다른 기기와는 공유되지 않아요.</div></li>'
+    + '<li>' + noteSVG() + '<div><b>완성한 곡은 선반에</b>유튜브 링크를 넣으면 앨범 커버가 LP가 되어 전시 선반에 놓여요. 앨범을 누르면 유튜브로 열려요.</div></li>'    + '<li>' + noteSVG() + '<div><b>음악공부 포스트잇</b>공부 중인 것과 다음에 볼 공부를 포스트잇으로 붙여두세요. 포스트잇을 눌러 상태를 옮기거나 내용을 고칠 수 있고, 완료로 옮기면 색깔 음표 +1을 받아요.</div></li>'
+    + '<li>' + noteSVG() + '<div><b>저장은 이 기기에만</b>곡·음표·아이템·포스트잇은 이 브라우저에 저장돼요. 다른 기기와는 공유되지 않아요.</div></li>'
     + '</ul>'
     + '<div class="modal__actions"><button class="btn primary" data-close>알겠어요</button></div>'
   );
@@ -1849,6 +2182,11 @@ document.addEventListener("click", function(e){
 
   const closeBtn = t.closest("[data-close]");
   if (closeBtn){ modal.close(); return; }
+
+  const memoNew = t.closest("[data-memo-new]");
+  if (memoNew){ openMemoForm(null); return; }
+  const memoOpen = t.closest("[data-memo]");
+  if (memoOpen){ openMemo(memoOpen.dataset.memo); return; }
 
   const step = t.closest("[data-step]");
   if (step){
@@ -1894,6 +2232,7 @@ document.addEventListener("click", function(e){
     return;
   }
   if (t.closest("#quickNew") || t.closest("#addSong")){ openNewSong(); return; }
+  if (t.closest("#addMemo")){ openMemoForm(null); return; }
   if (t.closest("#quickShelf")){ go("shelf"); return; }
   if (t.closest("#shopPreview")){ go("studio"); return; }
   if (t.closest("#helpBtn")){ openHelp(); return; }
