@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100d18">
+<meta name="music-tycoon-version" content="1.1.0-custom-todos">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>음악 작업실 타이쿤 🎶</title>
@@ -345,6 +346,39 @@ svg{display:block}
 .step.is-flash{animation:stepFlash .6s ease}
 @keyframes stepFlash{0%{background:var(--c-soft);transform:scale(.985)}60%{background:var(--c-soft)}100%{background:rgba(255,255,255,.02);transform:none}}
 .step:active{transform:scale(.99)}
+
+/* custom todo rows */
+.step-row{display:flex;align-items:stretch;gap:6px}
+.step-row .step{flex:1;width:auto;min-width:0}
+.step__del{
+  flex:none;width:34px;border-radius:13px;display:grid;place-items:center;cursor:pointer;
+  border:1px solid transparent;background:none;color:var(--muted2);font-size:15px;line-height:1;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.step__del:hover{background:rgba(255,255,255,.06);color:#ffb3bd;border-color:rgba(255,110,130,.22)}
+.step__del:active{transform:scale(.94)}
+.task-empty{
+  margin:11px 0 12px;padding:13px 12px;border-radius:14px;text-align:center;
+  font-size:12px;line-height:1.6;color:var(--muted2);word-break:keep-all;
+  border:1px dashed rgba(255,255,255,.13);background:rgba(255,255,255,.02);
+}
+.addtask{display:flex;gap:6px;margin:0 0 12px}
+.addtask__input{
+  flex:1;min-width:0;height:43px;padding:0 13px;border-radius:13px;font:inherit;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);color:var(--text);
+  font-size:15px;font-weight:600;transition:border-color .2s,background .2s;
+}
+.addtask__input::placeholder{color:var(--muted2);font-weight:700;font-size:13.5px}
+.addtask__input:focus{outline:none;border-color:rgba(255,143,184,.55);background:rgba(255,255,255,.075)}
+.addtask__input.is-bad{border-color:rgba(255,110,130,.7);animation:shake .32s}
+.addtask__btn{
+  flex:none;width:43px;height:43px;border-radius:13px;display:grid;place-items:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);
+  color:var(--text);font-size:20px;font-weight:800;line-height:1;
+  transition:background .18s,transform .12s;
+}
+.addtask__btn:hover{background:rgba(255,255,255,.11)}
+.addtask__btn:active{transform:scale(.94)}
 .song__done-note{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;color:#ffe2a3;font-weight:700;margin-top:2px}
 
 /* cancel / empty */
@@ -495,6 +529,33 @@ svg{display:block}
 .type-opt.is-on{border-color:rgba(255,143,184,.6);background:linear-gradient(150deg,rgba(255,143,184,.14),rgba(183,155,255,.1))}
 .type-opt.is-on small{color:#e6d8ff}
 
+/* start-mode segmented control */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:15px;
+  background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.seg button{
+  min-height:38px;border:0;border-radius:11px;background:transparent;cursor:pointer;
+  color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+  transition:background .2s,color .2s;
+}
+.seg button.is-on{background:linear-gradient(140deg,rgba(255,143,184,.22),rgba(183,155,255,.18));color:var(--text);
+  box-shadow:0 2px 10px rgba(0,0,0,.22)}
+
+/* draft todo list inside the new-song modal */
+.draft-add{display:flex;gap:6px;margin-bottom:9px}
+.draft-add .input{flex:1;min-width:0;height:46px;font-size:15px}
+.draft-add .btn{flex:none;min-height:46px;padding:0 14px}
+.draft-list{display:flex;flex-direction:column;gap:6px;margin-bottom:4px}
+.draft{display:flex;align-items:center;gap:8px;padding:9px 9px 9px 12px;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.draft__dot{flex:none;width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.draft__name{flex:1;min-width:0;font-size:13px;font-weight:700;letter-spacing:-.01em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.draft__x{flex:none;width:26px;height:26px;border-radius:9px;border:0;background:rgba(255,255,255,.05);
+  color:var(--muted2);font-size:13px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.draft__x:hover{color:#ffb3bd;background:rgba(255,90,110,.14)}
+.draft-empty{font-size:11.5px;line-height:1.6;color:var(--muted2);margin:0 0 4px;text-align:center}
+.draft-empty[hidden]{display:none}
+
 .yt-prev{margin:2px 0 14px;min-height:66px;display:flex;align-items:center;justify-content:center;
   border-radius:14px;border:1px dashed rgba(255,255,255,.14);padding:10px;font-size:12px;color:var(--muted2);text-align:center}
 .prev-card{display:flex;align-items:center;gap:11px;width:100%}
@@ -625,7 +686,7 @@ svg{display:block}
         <span class="count" id="songCount">0</span>
         <button class="btn primary sm" id="addSong">+ 새 곡</button>
       </div>
-      <p class="viewsub">단계를 체크할 때마다 색깔 음표가 쌓여요.</p>
+      <p class="viewsub">할 일을 체크할 때마다 색깔 음표가 쌓여요. 할 일은 직접 적고 지울 수 있어요.</p>
       <div class="song-list" id="songList"></div>
     </section>
 
@@ -646,7 +707,7 @@ svg{display:block}
         <button class="btn ghost sm" id="shopPreview">작업실 보기</button>
       </div>
       <p class="viewsub">모은 색깔 음표로 작업실을 채워보세요.</p>
-      <p class="shop-note"><span id="shopNoteIco"></span>음표는 곡의 단계를 마칠 때마다 쌓여요. 완곡하면 네 색을 한 번에 받아요.</p>
+      <p class="shop-note"><span id="shopNoteIco"></span>음표는 곡의 할 일을 마칠 때마다 쌓여요. 완곡하면 네 색을 한 번에 받아요.</p>
       <div class="item-grid" id="itemGrid"></div>
     </section>
   </main>
@@ -840,13 +901,38 @@ function defaultState(){
     muted:false
   };
 }
+function makeSteps(names, preset){
+  return names.map(function(n, i){
+    return {
+      id: uid(),
+      name: n,
+      color: preset ? STEP_COLORS[i % STEP_COLORS.length] : NOTE_KEYS[i % NOTE_KEYS.length],
+      done: false,
+      paid: false
+    };
+  });
+}
+function normStep(s, i, type){
+  const src = (s && typeof s === "object") ? s : {};
+  const name = String(src.name == null ? "" : src.name).replace(/\s+/g, " ").trim().slice(0, 60);
+  const color = NOTE_KEYS.indexOf(src.color) >= 0
+    ? src.color
+    : (i < STEP_COLORS.length ? STEP_COLORS[i] : NOTE_KEYS[i % NOTE_KEYS.length]);
+  return {
+    id: (typeof src.id === "string" && src.id) ? src.id : uid(),
+    name: name || STEPS[type][i] || ("할 일 " + (i + 1)),
+    color: color,
+    done: !!src.done,
+    paid: !!src.paid
+  };
+}
 function normProject(p){
   if (!p || typeof p !== "object") return null;
   const type = p.type === "cover" ? "cover" : "original";
-  const names = STEPS[type];
-  const steps = Array.isArray(p.steps) && p.steps.length === names.length
-    ? p.steps.map((s,i)=>({ name:names[i], done:!!(s && s.done), paid:!!(s && s.paid) }))
-    : names.map(n=>({ name:n, done:false, paid:false }));
+  /* legacy(고정 4단계) · 새 커스텀 할 일 배열 모두 그대로 받아들여요 */
+  const steps = Array.isArray(p.steps)
+    ? p.steps.slice(0, 60).map((s, i) => normStep(s, i, type))
+    : STEPS[type].map((n, i) => ({ id: uid(), name: n, color: STEP_COLORS[i], done: false, paid: false }));
   const vid = p.videoId && /^[A-Za-z0-9_-]{11}$/.test(p.videoId) ? p.videoId : null;
   return {
     id: String(p.id || uid()),
@@ -894,7 +980,7 @@ function seedState(){
     completedAt: daysAgo(2),
     demo:true
   }];
-  return d;
+  return normalize(d);
 }
 let state;
 let storageOK = true;
@@ -968,6 +1054,7 @@ window.coverFail = function(img){
 /* ================= rendering ================= */
 let currentView = "studio";
 let flash = null;
+const addDrafts = Object.create(null);
 
 const TABS = [
   { key:"studio", label:"작업실", icon:'<path d="M4 11.4 12 4.2l8 7.2V20a1 1 0 0 1-1 1h-4.4v-5.6H9.4V21H5a1 1 0 0 1-1-1z"/>' },
@@ -1025,26 +1112,29 @@ function renderStudio(){
 
   $("#tipSlot").innerHTML = state.tipDismissed ? "" :
     '<div class="tip"><span class="tip__ico">🎵</span><div><b>이렇게 놀아요</b>'
-    + '<p>곡의 단계를 체크하면 색깔 음표가 쌓이고, 그 음표로 작업실을 꾸밀 수 있어요. 곡을 완성하면 유튜브 링크가 LP가 되어 선반에 놓여요.</p>'
+    + '<p>곡의 할 일을 체크하면 색깔 음표가 쌓이고, 그 음표로 작업실을 꾸밀 수 있어요. 할 일은 곡 카드에서 직접 적고 지울 수 있어요. 곡을 완성하면 유튜브 링크가 LP가 되어 선반에 놓여요.</p>'
     + '</div><button class="tip__x" id="tipX" aria-label="안내 닫기">✕</button></div>';
 
   $("#lvPill").textContent = "Lv." + level;
 }
 
 function songCard(p){
+  const total = p.steps.length;
   const doneCount = p.steps.filter(s => s.done).length;
-  const pct = Math.round(doneCount / p.steps.length * 100);
-  const allDone = doneCount === p.steps.length;
-  const steps = p.steps.map((s,i)=>{
-    const color = NOTE[STEP_COLORS[i]].color;
-    const isFlash = flash && flash.pid === p.id && flash.idx === i;
-    return '<li><button class="step ' + (s.done ? "is-done " : "") + (isFlash ? "is-flash" : "") + '" '
-      + 'data-step="' + esc(p.id) + ':' + i + '" aria-pressed="' + s.done + '" '
+  const pct = total ? Math.round(doneCount / total * 100) : 0;
+  const allDone = total > 0 && doneCount === total;
+  const steps = p.steps.map(s => {
+    const color = NOTE[s.color] ? NOTE[s.color].color : NOTE.yellow.color;
+    const isFlash = flash && flash.pid === p.id && flash.sid === s.id;
+    return '<li class="step-row"><button class="step ' + (s.done ? "is-done " : "") + (isFlash ? "is-flash" : "") + '" '
+      + 'data-step="' + esc(p.id) + ':' + esc(s.id) + '" aria-pressed="' + s.done + '" '
       + 'style="--c:' + color + ';--c-soft:' + alpha(color,.3) + '">'
       + '<span class="step__check" aria-hidden="true">' + (s.done ? checkSVG() : "") + '</span>'
       + '<span class="step__name">' + esc(s.name) + '</span>'
       + '<span class="step__gain">' + (s.done ? '<span class="done">완료</span>' : (s.paid ? '<span class="done">받은 음표</span>' : noteSVG() + '<i>+1</i>')) + '</span>'
-      + '</button></li>';
+      + '</button>'
+      + '<button class="step__del" type="button" data-del-step="' + esc(p.id) + ':' + esc(s.id) + '" '
+      + 'aria-label="' + esc(s.name) + ' 지우기" title="이 할 일 지우기">✕</button></li>';
   }).join("");
 
   return '<article class="song" data-pid="' + esc(p.id) + '">'
@@ -1052,11 +1142,17 @@ function songCard(p){
     + '<div class="song__art" data-type="' + p.type + '" aria-hidden="true">' + (p.type === "original" ? "✍️" : "🎤") + '</div>'
     + '<div class="song__head"><h3 class="song__title">' + esc(p.title) + '</h3>'
     + '<div class="song__meta"><span class="badge ' + p.type + '">' + (p.type === "original" ? "자작곡" : "커버") + '</span>'
-    + '<span class="song__pct">' + doneCount + ' / ' + p.steps.length + ' 단계</span></div></div>'
+    + '<span class="song__pct">' + doneCount + ' / ' + total + ' 완료</span></div></div>'
     + '<button class="iconbtn" data-song-more="' + esc(p.id) + '" aria-label="곡 메뉴">⋯</button>'
     + '</div>'
     + '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>'
-    + '<ul class="steps">' + steps + '</ul>'
+    + (total ? '<ul class="steps">' + steps + '</ul>' : '<p class="task-empty">아직 할 일이 없어요.<br>아래에 첫 할 일을 적어 보세요.</p>')
+    + '<form class="addtask" data-addform="' + esc(p.id) + '" autocomplete="off">'
+    + '<input class="addtask__input" data-newstep="' + esc(p.id) + '" type="text" maxlength="60" '
+    + 'value="' + esc(addDrafts[p.id] || "") + '" placeholder="+ 할 일 추가 (예: 보컬 더블 녹음)" '
+    + 'aria-label="' + esc(p.title) + '에 할 일 추가" enterkeyhint="done">'
+    + '<button class="addtask__btn" type="submit" aria-label="할 일 추가">+</button>'
+    + '</form>'
     + '<button class="btn full ' + (allDone ? "primary" : "") + '" data-finish="' + esc(p.id) + '">'
     + (allDone ? "🎉 완곡 등록하기" : "완곡 등록") + '</button>'
     + (allDone ? '<p class="song__done-note">' + noteSVG() + ' 완곡하면 네 색 음표를 한 번에 받아요</p>' : "")
@@ -1069,7 +1165,7 @@ function renderSongs(){
   if (!working.length){
     $("#songList").innerHTML = '<div class="empty"><div class="empty__ico">✍️</div>'
       + '<b>아직 작업 중인 곡이 없어요</b>'
-      + '<p>새 곡을 열고 첫 단계를 체크하면<br>색깔 음표가 하나 쌓여요.</p>'
+      + '<p>새 곡을 열고 첫 할 일을 체크하면<br>색깔 음표가 하나 쌓여요.</p>'
       + '<button class="btn primary sm" data-new>+ 새 곡 시작</button></div>';
   } else {
     $("#songList").innerHTML = working.map(songCard).join("");
@@ -1303,54 +1399,126 @@ function askConfirm(o){
 /* ================= actions ================= */
 function openNewSong(){
   let type = "original";
+  let mode = "preset";
+  let draft = STEPS[type].slice();
   modal.show(
     '<h2 class="modal__title" id="modalTitle">새 곡 시작</h2>'
-    + '<p class="modal__text">어떤 곡을 열어볼까요? 단계는 종류에 맞게 준비돼요.</p>'
+    + '<p class="modal__text">어떤 곡을 열어볼까요? 할 일 목록은 만든 뒤에도 곡 카드에서 자유롭게 고칠 수 있어요.</p>'
     + '<label class="field"><span class="field__label">곡 제목</span>'
     + '<input id="newTitle" class="input" maxlength="40" placeholder="예: 새벽 세 시의 파도" autocomplete="off" enterkeyhint="done"></label>'
     + '<div class="type-pick" id="typePick">'
-    + '<button class="type-opt is-on" data-type="original"><span class="type-opt__ico">✍️</span><b>자작곡</b><small>스케치 → 편곡·녹음 → 믹싱 → 영상·업로드</small></button>'
-    + '<button class="type-opt" data-type="cover"><span class="type-opt__ico">🎤</span><b>커버</b><small>카피·연습 → 녹음 → 믹싱 → 영상·업로드</small></button>'
-    + '</div><p class="field__err" id="newErr" hidden>곡 제목을 적어주세요.</p>'
+    + '<button type="button" class="type-opt is-on" data-type="original"><span class="type-opt__ico">✍️</span><b>자작곡</b><small>스케치 → 편곡·녹음 → 믹싱 → 영상·업로드</small></button>'
+    + '<button type="button" class="type-opt" data-type="cover"><span class="type-opt__ico">🎤</span><b>커버</b><small>카피·연습 → 녹음 → 믹싱 → 영상·업로드</small></button>'
+    + '</div>'
+    + '<div class="field" style="margin-top:14px"><span class="field__label">시작 방식</span>'
+    + '<div class="seg" id="modePick">'
+    + '<button type="button" class="is-on" data-mode="preset">추천 단계로 시작</button>'
+    + '<button type="button" data-mode="blank">빈 리스트로 시작</button>'
+    + '</div></div>'
+    + '<span class="field__label">할 일 미리 적기 <span style="font-weight:700;color:var(--muted2)">(선택)</span></span>'
+    + '<div class="draft-add">'
+    + '<input id="draftInput" class="input" maxlength="60" placeholder="예: 보컬 더블 녹음" autocomplete="off" enterkeyhint="done">'
+    + '<button type="button" class="btn sm" id="draftAdd">추가</button>'
+    + '</div>'
+    + '<div class="draft-list" id="draftList"></div>'
+    + '<p class="draft-empty" id="draftEmpty">아직 미리 적은 할 일이 없어요.</p>'
+    + '<p class="field__err" id="newErr" hidden>곡 제목을 적어주세요.</p>'
     + '<div class="modal__actions"><button class="btn ghost" data-close>취소</button>'
     + '<button class="btn primary" id="newSave">곡 만들기</button></div>',
     {
       onMount:function(root, close){
-        const input = root.querySelector("#newTitle");
+        const titleInput = root.querySelector("#newTitle");
         const err = root.querySelector("#newErr");
-        const pick = root.querySelector("#typePick");
-        pick.addEventListener("click", function(e){
+        const typePick = root.querySelector("#typePick");
+        const modePick = root.querySelector("#modePick");
+        const list = root.querySelector("#draftList");
+        const emptyEl = root.querySelector("#draftEmpty");
+        const draftInput = root.querySelector("#draftInput");
+
+        const drawDraft = function(){
+          list.innerHTML = draft.map(function(n, i){
+            const c = NOTE[mode === "preset" ? STEP_COLORS[i % 4] : NOTE_KEYS[i % 4]].color;
+            return '<div class="draft"><span class="draft__dot" style="background:' + c + ';color:' + c + '"></span>'
+              + '<span class="draft__name">' + esc(n) + '</span>'
+              + '<button type="button" class="draft__x" data-draft-del="' + i + '" aria-label="' + esc(n) + ' 빼기">✕</button></div>';
+          }).join("");
+          emptyEl.hidden = draft.length > 0;
+        };
+        const setMode = function(m){
+          mode = m;
+          Array.prototype.forEach.call(modePick.children, b => b.classList.toggle("is-on", b.dataset.mode === m));
+          draft = m === "preset" ? STEPS[type].slice() : [];
+          drawDraft();
+        };
+
+        list.addEventListener("click", function(e){
+          const x = e.target.closest("[data-draft-del]");
+          if (!x) return;
+          draft.splice(Number(x.dataset.draftDel), 1);
+          drawDraft();
+        });
+        typePick.addEventListener("click", function(e){
           const b = e.target.closest("[data-type]");
           if (!b) return;
           type = b.dataset.type;
-          Array.prototype.forEach.call(pick.children, el => el.classList.toggle("is-on", el === b));
+          Array.prototype.forEach.call(typePick.children, el => el.classList.toggle("is-on", el === b));
+          if (mode === "preset"){ draft = STEPS[type].slice(); drawDraft(); }
         });
+        modePick.addEventListener("click", function(e){
+          const b = e.target.closest("[data-mode]");
+          if (b) setMode(b.dataset.mode);
+        });
+
+        const addDraft = function(){
+          const name = draftInput.value.replace(/\s+/g, " ").trim().slice(0, 60);
+          if (!name){
+            draftInput.classList.add("is-bad");
+            setTimeout(function(){ draftInput.classList.remove("is-bad"); }, 420);
+            draftInput.focus();
+            return;
+          }
+          if (draft.length >= 40){ toast("할 일은 한 곡에 40개까지 담을 수 있어요"); return; }
+          draft.push(name);
+          draftInput.value = "";
+          drawDraft();
+          draftInput.focus();
+        };
+        root.querySelector("#draftAdd").onclick = addDraft;
+        draftInput.addEventListener("keydown", function(e){
+          if (e.key === "Enter"){ e.preventDefault(); addDraft(); }
+        });
+
         const submit = function(){
-          const title = input.value.replace(/\s+/g, " ").trim();
+          const title = titleInput.value.replace(/\s+/g, " ").trim();
           if (!title){
             err.hidden = false;
-            input.classList.add("is-bad");
-            input.focus();
+            titleInput.classList.add("is-bad");
+            titleInput.focus();
             sfxErr();
             return;
           }
+          const names = draft.slice(0, 40);
+          const isPreset = mode === "preset" && names.length === STEPS[type].length
+            && names.every((n, i) => n === STEPS[type][i]);
           close();
-          addProject(title, type);
+          addProject(title, type, names, isPreset);
         };
         root.querySelector("#newSave").onclick = submit;
-        input.addEventListener("keydown", function(e){ if (e.key === "Enter") submit(); });
-        input.addEventListener("input", function(){ err.hidden = true; input.classList.remove("is-bad"); });
+        titleInput.addEventListener("keydown", function(e){ if (e.key === "Enter") submit(); });
+        titleInput.addEventListener("input", function(){ err.hidden = true; titleInput.classList.remove("is-bad"); });
+        drawDraft();
       }
     }
   );
 }
 
-function addProject(title, type){
+function addProject(title, type, names, preset){
+  const list = Array.isArray(names) ? names : STEPS[type];
   const p = {
     id: uid(),
     title: title.slice(0,40),
     type: type,
-    steps: STEPS[type].map(n => ({ name:n, done:false, paid:false })),
+    steps: makeSteps(list, !!preset),
     completed:false,
     videoId:null,
     youtubeUrl:null,
@@ -1362,7 +1530,7 @@ function addProject(title, type){
   save();
   renderAll();
   go("songs");
-  toast("새 곡을 열었어요. 첫 단계를 체크해 보세요");
+  toast(p.steps.length ? "새 곡을 열었어요. 할 일을 체크해 보세요" : "새 곡을 열었어요. 할 일을 적어 보세요");
   setTimeout(function(){
     const card = document.querySelector('.song[data-pid="' + p.id + '"]');
     if (card){
@@ -1370,19 +1538,61 @@ function addProject(title, type){
       card.animate([{ boxShadow:"0 0 0 0 rgba(255,143,184,0)" },{ boxShadow:"0 0 0 3px rgba(255,143,184,.45)" },{ boxShadow:"0 0 0 0 rgba(255,143,184,0)" }], { duration:1400 });
     }
   }, 120);
+  return p;
 }
 
-function onStep(pid, idx, btn){
+function addStep(pid, raw){
+  const p = state.projects.filter(x => x.id === pid)[0];
+  if (!p || p.completed) return false;
+  const name = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim().slice(0, 60);
+  if (!name){
+    const inp = document.querySelector('[data-newstep="' + pid + '"]');
+    if (inp){
+      inp.classList.add("is-bad");
+      setTimeout(function(){ inp.classList.remove("is-bad"); }, 420);
+      inp.focus();
+    }
+    sfxErr();
+    return false;
+  }
+  if (p.steps.length >= 40){ toast("할 일은 한 곡에 40개까지 담을 수 있어요"); return false; }
+  const color = NOTE_KEYS[p.steps.length % NOTE_KEYS.length];
+  p.steps.push({ id: uid(), name: name, color: color, done:false, paid:false });
+  addDrafts[pid] = "";
+  save();
+  renderSongs();
+  renderStudio();
+  const inp = document.querySelector('[data-newstep="' + pid + '"]');
+  if (inp) inp.focus({ preventScroll:true });
+  toast("할 일을 추가했어요 · " + NOTE[color].name, { color: NOTE[color].color });
+  return true;
+}
+
+function delStep(pid, sid){
   const p = state.projects.filter(x => x.id === pid)[0];
   if (!p || p.completed) return;
+  let idx = -1;
+  for (let i = 0; i < p.steps.length; i++){ if (p.steps[i].id === sid){ idx = i; break; } }
+  if (idx < 0) return;
   const s = p.steps[idx];
+  p.steps.splice(idx, 1);
+  save();
+  renderSongs();
+  renderStudio();
+  toast(s.paid ? "할 일을 지웠어요 · 받은 음표는 그대로예요" : "할 일을 지웠어요");
+}
+
+function onStep(pid, sid, btn){
+  const p = state.projects.filter(x => x.id === pid)[0];
+  if (!p || p.completed) return;
+  const s = p.steps.filter(x => x.id === sid)[0];
   if (!s) return;
   if (s.done){
     s.done = false;
     save();
     renderSongs();
     renderStudio();
-    toast("단계를 잠시 접어뒀어요");
+    toast("할 일을 잠시 접어뒀어요");
     return;
   }
   const rect = btn.getBoundingClientRect();
@@ -1390,11 +1600,11 @@ function onStep(pid, idx, btn){
   let gained = null;
   if (!s.paid){
     s.paid = true;
-    gained = STEP_COLORS[idx];
+    gained = NOTE[s.color] ? s.color : "pink";
     state.notes[gained] += 1;
     state.earned += 1;
   }
-  flash = { pid:pid, idx:idx };
+  flash = { pid:pid, sid:sid };
   save();
   renderPurse();
   renderStudio();
@@ -1407,9 +1617,9 @@ function onStep(pid, idx, btn){
     sfxNote(gained);
     toast(NOTE[gained].name + " +1", { color: NOTE[gained].color });
   }
-  const allDone = p.steps.every(x => x.done);
+  const allDone = p.steps.length > 0 && p.steps.every(x => x.done);
   if (allDone && !p.completed){
-    setTimeout(function(){ toast("모든 단계 완료! 완곡 등록해 볼까요?"); }, 420);
+    setTimeout(function(){ toast("할 일을 모두 마쳤어요! 완곡 등록해 볼까요?"); }, 420);
   }
 }
 
@@ -1421,7 +1631,7 @@ function openFinish(pid){
     '<h2 class="modal__title" id="modalTitle">완곡 등록</h2>'
     + '<p class="modal__text"><b>' + esc(p.title) + '</b> · ' + (p.type === "original" ? "자작곡" : "커버")
     + '<br>유튜브 링크를 넣으면 앨범 커버를 자동으로 가져와요.</p>'
-    + (remaining ? '<p class="modal__warn">아직 ' + remaining + '단계가 남아 있어요. 지금 등록하면 남은 단계의 음표는 받을 수 없어요.</p>' : "")
+    + (remaining ? '<p class="modal__warn">아직 ' + remaining + '개의 할 일이 남아 있어요. 지금 등록하면 남은 할 일의 음표는 받을 수 없어요.</p>' : "")
     + '<label class="field"><span class="field__label">유튜브 링크</span>'
     + '<input id="ytUrl" class="input" placeholder="https://youtu.be/..." inputmode="url" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>'
     + '<p class="field__err" id="ytErr" hidden>유튜브 링크를 다시 확인해 주세요.</p>'
@@ -1498,7 +1708,7 @@ function openSongMenu(pid){
   modal.show(
     '<h2 class="modal__title" id="modalTitle">' + esc(p.title) + '</h2>'
     + '<p class="modal__text">' + (p.type === "original" ? "자작곡" : "커버") + ' · '
-    + p.steps.filter(s => s.done).length + '/' + p.steps.length + ' 단계</p>'
+    + p.steps.filter(s => s.done).length + '/' + p.steps.length + ' 완료</p>'
     + '<div class="sheet-list">'
     + (p.completed ? "" : '<button class="sheet-btn" data-act="finish">🎉 완곡 등록하기</button>')
     + '<button class="sheet-btn danger" data-act="del">곡 삭제</button>'
@@ -1509,7 +1719,7 @@ function openSongMenu(pid){
           close();
           askConfirm({
             title:"곡을 삭제할까요?",
-            text:"<b>" + esc(p.title) + "</b>의 단계 기록이 사라져요. 모은 음표는 그대로 남습니다.",
+            text:"<b>" + esc(p.title) + "</b>의 할 일 기록이 사라져요. 모은 음표는 그대로 남습니다.",
             ok:"삭제", danger:true
           }).then(function(yes){
             if (!yes) return;
@@ -1606,7 +1816,7 @@ function openHelp(){
     '<h2 class="modal__title" id="modalTitle">이용 안내</h2>'
     + '<p class="modal__text">작은 작업실을 키워가는 게임이에요.</p>'
     + '<ul class="help-list">'
-    + '<li>' + noteSVG() + '<div><b>음표는 이렇게 모아요</b>곡의 단계를 하나 체크할 때마다 그 단계 색의 음표 +1. 네 단계를 모두 마치고 완곡을 등록하면 네 색 음표를 한 번에 받아요.</div></li>'
+    + '<li>' + noteSVG() + '<div><b>음표는 이렇게 모아요</b>곡의 할 일을 하나 체크할 때마다 그 할 일 색의 음표 +1. 할 일은 곡 카드에서 직접 추가하거나 지울 수 있어요. 할 일을 모두 마치고 완곡을 등록하면 네 색 음표를 한 번에 받아요.</div></li>'
     + '<li>' + noteSVG() + '<div><b>음표는 이렇게 써요</b>꾸미기에서 작업실 아이템을 해금해요. 해금한 아이템은 방에 나타나고, 눌러서 치우거나 다시 놓을 수 있어요.</div></li>'
     + '<li>' + noteSVG() + '<div><b>완성한 곡은 선반에</b>유튜브 링크를 넣으면 앨범 커버가 LP가 되어 전시 선반에 놓여요. 앨범을 누르면 유튜브로 열려요.</div></li>'
     + '<li>' + noteSVG() + '<div><b>저장은 이 기기에만</b>곡·음표·아이템은 이 브라우저에 저장돼요. 다른 기기와는 공유되지 않아요.</div></li>'
@@ -1643,7 +1853,13 @@ document.addEventListener("click", function(e){
   const step = t.closest("[data-step]");
   if (step){
     const parts = step.dataset.step.split(":");
-    onStep(parts[0], Number(parts[1]), step);
+    onStep(parts[0], parts.slice(1).join(":"), step);
+    return;
+  }
+  const delStepBtn = t.closest("[data-del-step]");
+  if (delStepBtn){
+    const dp = delStepBtn.dataset.delStep.split(":");
+    delStep(dp[0], dp.slice(1).join(":"));
     return;
   }
   const fin = t.closest("[data-finish]");
@@ -1667,7 +1883,7 @@ document.addEventListener("click", function(e){
   const chip = t.closest("[data-chip]");
   if (chip){
     const k = chip.dataset.chip;
-    toast(NOTE[k].name + " " + state.notes[k] + "개 · 단계를 마칠 때마다 쌓여요", { color: NOTE[k].color });
+    toast(NOTE[k].name + " " + state.notes[k] + "개 · 할 일을 마칠 때마다 쌓여요", { color: NOTE[k].color });
     return;
   }
 
@@ -1693,6 +1909,20 @@ document.addEventListener("click", function(e){
 
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && modal.open) modal.close();
+});
+
+document.addEventListener("submit", function(e){
+  const form = e.target.closest("[data-addform]");
+  if (!form) return;
+  e.preventDefault();
+  const pid = form.dataset.addform;
+  const input = form.querySelector("[data-newstep]");
+  if (input) addStep(pid, input.value);
+});
+
+document.addEventListener("input", function(e){
+  const input = e.target.closest("[data-newstep]");
+  if (input) addDrafts[input.dataset.newstep] = input.value;
 });
 
 /* ================= boot ================= */
